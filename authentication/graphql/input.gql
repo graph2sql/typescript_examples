@@ -1,0 +1,16 @@
+
+input CredentialsInput {
+	id: Int
+	password: String!
+}
+
+input CredentialsRefInput {
+	id: Int!
+}
+
+input UserInput {
+	email: String!
+	name: String!
+	credentials: CredentialsRefInput!
+	roles: [String!]!
+}

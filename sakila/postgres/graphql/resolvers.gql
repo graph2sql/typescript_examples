@@ -1,0 +1,47 @@
+type Mutation {
+	actor: ActorMutation!
+	address: AddressMutation!
+	category: CategoryMutation!
+	city: CityMutation!
+	country: CountryMutation!
+	customer: CustomerMutation!
+	film: FilmMutation!
+	filmActor: FilmActorMutation!
+	filmCategory: FilmCategoryMutation!
+	inventory: InventoryMutation!
+	language: LanguageMutation!
+	payment: PaymentMutation!
+	rental: RentalMutation!
+	staff: StaffMutation!
+	store: StoreMutation!
+}
+
+type Query {
+	actor: ActorQuery!
+	actorInfo: ActorInfoQuery!
+	address: AddressQuery!
+	category: CategoryQuery!
+	city: CityQuery!
+	country: CountryQuery!
+	customer: CustomerQuery!
+	customerList: CustomerListQuery!
+	film: FilmQuery!
+	filmActor: FilmActorQuery!
+	filmCategory: FilmCategoryQuery!
+	filmList: FilmListQuery!
+	inventory: InventoryQuery!
+	language: LanguageQuery!
+	nicerButSlowerFilmList: NicerButSlowerFilmListQuery!
+	payment: PaymentQuery!
+	rental: RentalQuery!
+	salesByFilmCategory: SalesByFilmCategoryQuery!
+	salesByStore: SalesByStoreQuery!
+	staff: StaffQuery!
+	staffList: StaffListQuery!
+	store: StoreQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

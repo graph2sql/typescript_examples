@@ -1,0 +1,21 @@
+type Mutation @secureAll {
+    credentials: CredentialsMutation!
+    login(email: String!, password: String!): String! @unsecured
+    logout: Boolean!
+    message: MessageMutation!
+    register(user: UserInput!, password: String!): User! @unsecured
+    sendMessage(message: MessageInput!): Message!
+    user: UserMutation!
+}
+
+type Query @secureAll {
+    credentials: CredentialsQuery!
+    message: MessageQuery!
+    getMessageById(id: Int!): Message!
+    user: UserQuery!
+}
+
+type Subscription @secureAll {
+	entitySubscription: EntitySubscription!
+    messageListener: Message!
+}

@@ -1,0 +1,6 @@
+
+input PersonInput {
+	id: Int
+	name: String!
+	nickNames: [String!]!
+}

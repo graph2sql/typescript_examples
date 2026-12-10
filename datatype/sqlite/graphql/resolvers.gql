@@ -1,0 +1,12 @@
+type Mutation {
+	sqLite3DataTypes: SqLite3DataTypesMutation!
+}
+
+type Query {
+	sqLite3DataTypes: SqLite3DataTypesQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

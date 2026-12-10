@@ -1,0 +1,23 @@
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type UserMutation @secureAllByRoles(roles:["ADMIN"]) {
+	createUser(user: UserInput!): User
+	deleteUserByCredentials(credentials: CredentialsRefInput!): Boolean!
+	deleteUserByEmail(email: String!): Boolean!
+	updateUser(user: UserInput!): User
+}
+
+type UserQuery @secureAllByRoles(roles:["ADMIN"]) {
+	readUserByCredentials(credentials: CredentialsRefInput!): User
+	readUserByCredentialsPageAfter(credentials: CredentialsRefInput!, limit: Int!, ): [User!]!
+	readUserByCredentialsPageFrom(credentials: CredentialsRefInput!, limit: Int!, ): [User!]!
+	readUserByEmail(email: String!): User
+	readUserByEmailPageAfter(email: String!, limit: Int!, ): [User!]!
+	readUserByEmailPageFrom(email: String!, limit: Int!, ): [User!]!
+	readUserByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [User!]!
+	readUserCount: Int!
+}
+

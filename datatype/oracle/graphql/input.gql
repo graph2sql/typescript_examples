@@ -1,0 +1,28 @@
+
+input OracleDataTypesInput {
+	id: Int
+	fieldBoolean: Boolean!
+	fieldBlob: Blob!
+	fieldChar: String!
+	fieldClob: String!
+	fieldDate: Date!
+	fieldDec: Float!
+	fieldDecimal: Float!
+	fieldDoublePrecision: Float!
+	fieldFloat: Float!
+	fieldInt: Int!
+	fieldInteger: Int!
+	fieldLongRaw: Binary!
+	fieldNChar: String!
+	fieldNClob: String!
+	fieldNumber: Int!
+	fieldNumeric: Float!
+	fieldNVarChar2: String!
+	fieldRaw: Binary!
+	fieldReal: Float!
+	fieldSmallInt: Int!
+	fieldTimestamp: Timestamp!
+	fieldTimestampWithLocalTimeZone: Timestamp!
+	fieldTimestampWithTimeZone: TimestampTZ!
+	fieldVarChar2: String!
+}

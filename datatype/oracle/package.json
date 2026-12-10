@@ -1,0 +1,74 @@
+{
+	"name": "datatype_oracle_localhost",
+	"type": "module",
+	"version": "1.0.0",
+	"dependencies": {
+		"@graphql-tools/schema": "^11.0.6",
+		"body-parser": "^2.4.0",
+		"dotenv": "^18.0.9",
+		"es-toolkit": "^1.53.0",
+		"express": "^5.3.0",
+		"express-session": "^1.19.0",
+		"fast-xml-parser": "^5.11.2",
+		"fs-extra": "^11.4.1",
+		"graphql": "^16.11.0",
+		"graphql-geojson-scalar-types": "^0.1.0",
+		"graphql-http": "^1.23.0",
+		"graphql-scalars": "^2.0.1",
+		"graphql-subscriptions": "^3.0.0",
+		"graphql-ws": "^6.4.1",
+		"loglevel": "^1.9.2",
+		"oracledb": "^7.0.1",
+		"reflect-metadata": "^0.2.2",
+		"typeorm": "^1.1.2",
+		"wkx": "^0.5.0",
+		"ws": "^8.22.0"
+	},
+	"devDependencies": {
+		"@jest/globals": "^30.5.2",
+		"@types/express": "^5.0.6",
+		"@types/express-session": "^1.19.0",
+		"@types/jest": "^30.0.0",
+		"@types/node": "^22.20.1",
+		"jest": "^30.4.2",
+		"fetch-cookie": "^3.2.0",
+		"nodemon": "^3.1.14",
+		"typescript": "^7.0.2"
+	},
+	"engines": {
+		"node": ">=22.18.0"
+	},
+	"jest": {
+		"coverageProvider": "v8",
+		"collectCoverage": true,
+		"moduleFileExtensions": [
+			"js"
+		],
+		"setupFiles": [
+			"dotenv/config"
+		],
+		"testEnvironment": "jest-environment-node",
+		"testTimeout": 15000
+	},
+	"overrides": {
+		"glob": "^13.0.6",
+		"minimatch": "^10.2.5",
+		"picomatch": "^4.0.4",
+		"path-to-regex": "^8.3.0",
+		"rimraf": "^6.0.0",
+		"tar": "^7.5.10",
+		"tar-fs": "^3.0.0"
+	},
+	"scripts": {
+		"all": "npm run compile && npm run server",
+		"clean": "rm -fr ./node_modules ./build/*",
+		"compile": "tsc $*",
+		"debug-server": "node --inspect-brk build/server/main.js",
+		"debug-server-nodemon": "nodemon --inspect-brk build/server/main.js",
+		"debug-test": "NODE_OPTIONS='--experimental-vm-modules' node --inspect-brk=7010 ./node_modules/.bin/jest --runInBand",
+		"example-client": "node build/client/ExampleClient.js",
+		"server": "node build/server/main.js",
+		"server-nodemon": "nodemon --delay 2 build/server/main.js",
+		"test": "NODE_OPTIONS='--experimental-vm-modules' jest --runInBand"
+	}
+}

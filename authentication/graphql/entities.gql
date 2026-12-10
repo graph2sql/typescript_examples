@@ -1,0 +1,33 @@
+directive @api(enabled: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, subscribe: Boolean!) on OBJECT
+directive @autoIncrement on FIELD_DEFINITION
+directive @cascade(values: [String!]) on FIELD_DEFINITION
+directive @dao(enabled: Boolean, custom: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, pageSize: Int) on OBJECT
+directive @eager(deep: Boolean) on FIELD_DEFINITION
+directive @inverse on FIELD_DEFINITION
+directive @onDelete(value: String!) on FIELD_DEFINITION
+directive @onUpdate(value: String!) on FIELD_DEFINITION
+directive @owner on FIELD_DEFINITION
+directive @primaryKey on FIELD_DEFINITION
+directive @secure on FIELD_DEFINITION
+directive @secureAll on OBJECT
+directive @secureAllByRoles(roles: [String!]!) on OBJECT
+directive @secureByRoles(roles: [String!]!) on FIELD_DEFINITION
+directive @unique on FIELD_DEFINITION
+directive @unsecured on FIELD_DEFINITION
+
+type Credentials
+	@dao(create: true, read: true, update: true, delete: true) {
+	id: Int! @autoIncrement @primaryKey
+	password: String!
+	user: User @inverse @unique
+}
+
+type User
+	@api(create: true, read: true, update: true, delete: true, subscribe: false)
+	@dao(create: true, read: true, update: true, delete: true, pageSize: 20) {
+	email: String! @primaryKey
+	name: String!
+	credentials: Credentials! @cascade @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE") @owner @unique
+	roles: [String!]! @cascade @eager
+}
+

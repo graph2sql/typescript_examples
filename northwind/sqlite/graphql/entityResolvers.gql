@@ -1,0 +1,184 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = Category | Customer | Employee | OrderDetail | Product | PurchaseOrder | Shipper | Supplier | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type CategoryMutation {
+	createCategory(category: CategoryInput!): Category
+	deleteCategoryByCategoryId(categoryId: Int!): Boolean!
+	updateCategory(category: CategoryInput!): Category
+}
+
+type CustomerMutation {
+	createCustomer(customer: CustomerInput!): Customer
+	deleteCustomerByCustomerId(customerId: Int!): Boolean!
+	updateCustomer(customer: CustomerInput!): Customer
+}
+
+type EmployeeMutation {
+	createEmployee(employee: EmployeeInput!): Employee
+	deleteEmployeeByEmployeeId(employeeId: Int!): Boolean!
+	updateEmployee(employee: EmployeeInput!): Employee
+}
+
+type OrderDetailMutation {
+	createOrderDetail(orderDetail: OrderDetailInput!): OrderDetail
+	deleteOrderDetailByOrderDetailId(orderDetailId: Int!): Boolean!
+	deleteOrderDetailByProduct(product: ProductRefInput!): Boolean!
+	deleteOrderDetailByPurchaseOrder(purchaseOrder: PurchaseOrderRefInput!): Boolean!
+	updateOrderDetail(orderDetail: OrderDetailInput!): OrderDetail
+}
+
+type ProductMutation {
+	createProduct(product: ProductInput!): Product
+	deleteProductByCategory(category: CategoryRefInput!): Boolean!
+	deleteProductByProductId(productId: Int!): Boolean!
+	deleteProductBySupplier(supplier: SupplierRefInput!): Boolean!
+	updateProduct(product: ProductInput!): Product
+}
+
+type PurchaseOrderMutation {
+	createPurchaseOrder(purchaseOrder: PurchaseOrderInput!): PurchaseOrder
+	deletePurchaseOrderByCustomer(customer: CustomerRefInput!): Boolean!
+	deletePurchaseOrderByEmployee(employee: EmployeeRefInput!): Boolean!
+	deletePurchaseOrderByOrderId(orderId: Int!): Boolean!
+	deletePurchaseOrderByShipper(shipper: ShipperRefInput!): Boolean!
+	updatePurchaseOrder(purchaseOrder: PurchaseOrderInput!): PurchaseOrder
+}
+
+type ShipperMutation {
+	createShipper(shipper: ShipperInput!): Shipper
+	deleteShipperByShipperId(shipperId: Int!): Boolean!
+	updateShipper(shipper: ShipperInput!): Shipper
+}
+
+type SupplierMutation {
+	createSupplier(supplier: SupplierInput!): Supplier
+	deleteSupplierBySupplierId(supplierId: Int!): Boolean!
+	updateSupplier(supplier: SupplierInput!): Supplier
+}
+
+type CategoryQuery {
+	readCategoryByCategoryId(categoryId: Int!): Category
+	readCategoryByCategoryIdPageAfter(categoryId: Int!, limit: Int!, ): [Category!]!
+	readCategoryByCategoryIdPageFrom(categoryId: Int!, limit: Int!, ): [Category!]!
+	readCategoryByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Category!]!
+	readCategoryCount: Int!
+}
+
+type CustomerQuery {
+	readCustomerByCustomerId(customerId: Int!): Customer
+	readCustomerByCustomerIdPageAfter(customerId: Int!, limit: Int!, ): [Customer!]!
+	readCustomerByCustomerIdPageFrom(customerId: Int!, limit: Int!, ): [Customer!]!
+	readCustomerByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Customer!]!
+	readCustomerCount: Int!
+}
+
+type EmployeeQuery {
+	readEmployeeByEmployeeId(employeeId: Int!): Employee
+	readEmployeeByEmployeeIdPageAfter(employeeId: Int!, limit: Int!, ): [Employee!]!
+	readEmployeeByEmployeeIdPageFrom(employeeId: Int!, limit: Int!, ): [Employee!]!
+	readEmployeeByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Employee!]!
+	readEmployeeCount: Int!
+}
+
+type OrderDetailQuery {
+	readOrderDetailByOrderDetailId(orderDetailId: Int!): OrderDetail
+	readOrderDetailByOrderDetailIdPageAfter(orderDetailId: Int!, limit: Int!, ): [OrderDetail!]!
+	readOrderDetailByOrderDetailIdPageFrom(orderDetailId: Int!, limit: Int!, ): [OrderDetail!]!
+	readOrderDetailByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [OrderDetail!]!
+	readOrderDetailByProductPageAfter(product: ProductRefInput!, limit: Int!, ): [OrderDetail!]!
+	readOrderDetailByProductPageFrom(product: ProductRefInput!, limit: Int!, ): [OrderDetail!]!
+	readOrderDetailByPurchaseOrderPageAfter(purchaseOrder: PurchaseOrderRefInput!, limit: Int!, ): [OrderDetail!]!
+	readOrderDetailByPurchaseOrderPageFrom(purchaseOrder: PurchaseOrderRefInput!, limit: Int!, ): [OrderDetail!]!
+	readOrderDetailCount: Int!
+}
+
+type ProductQuery {
+	readProductByCategoryPageAfter(category: CategoryRefInput!, limit: Int!, ): [Product!]!
+	readProductByCategoryPageFrom(category: CategoryRefInput!, limit: Int!, ): [Product!]!
+	readProductByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Product!]!
+	readProductByProductId(productId: Int!): Product
+	readProductByProductIdPageAfter(productId: Int!, limit: Int!, ): [Product!]!
+	readProductByProductIdPageFrom(productId: Int!, limit: Int!, ): [Product!]!
+	readProductBySupplierPageAfter(supplier: SupplierRefInput!, limit: Int!, ): [Product!]!
+	readProductBySupplierPageFrom(supplier: SupplierRefInput!, limit: Int!, ): [Product!]!
+	readProductCount: Int!
+}
+
+type PurchaseOrderQuery {
+	readPurchaseOrderByCustomerPageAfter(customer: CustomerRefInput!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByCustomerPageFrom(customer: CustomerRefInput!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByEmployeePageAfter(employee: EmployeeRefInput!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByEmployeePageFrom(employee: EmployeeRefInput!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByOrderId(orderId: Int!): PurchaseOrder
+	readPurchaseOrderByOrderIdPageAfter(orderId: Int!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByOrderIdPageFrom(orderId: Int!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [PurchaseOrder!]!
+	readPurchaseOrderByShipperPageAfter(shipper: ShipperRefInput!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderByShipperPageFrom(shipper: ShipperRefInput!, limit: Int!, ): [PurchaseOrder!]!
+	readPurchaseOrderCount: Int!
+}
+
+type ShipperQuery {
+	readShipperByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Shipper!]!
+	readShipperByShipperId(shipperId: Int!): Shipper
+	readShipperByShipperIdPageAfter(shipperId: Int!, limit: Int!, ): [Shipper!]!
+	readShipperByShipperIdPageFrom(shipperId: Int!, limit: Int!, ): [Shipper!]!
+	readShipperCount: Int!
+}
+
+type SupplierQuery {
+	readSupplierByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Supplier!]!
+	readSupplierBySupplierId(supplierId: Int!): Supplier
+	readSupplierBySupplierIdPageAfter(supplierId: Int!, limit: Int!, ): [Supplier!]!
+	readSupplierBySupplierIdPageFrom(supplierId: Int!, limit: Int!, ): [Supplier!]!
+	readSupplierCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdCategory: Category
+	createdCustomer: Customer
+	createdEmployee: Employee
+	createdOrderDetail: OrderDetail
+	createdProduct: Product
+	createdPurchaseOrder: PurchaseOrder
+	createdShipper: Shipper
+	createdSupplier: Supplier
+	deletedCategory: SubscriptionEntityDelete
+	deletedCustomer: SubscriptionEntityDelete
+	deletedEmployee: SubscriptionEntityDelete
+	deletedOrderDetail: SubscriptionEntityDelete
+	deletedProduct: SubscriptionEntityDelete
+	deletedPurchaseOrder: SubscriptionEntityDelete
+	deletedShipper: SubscriptionEntityDelete
+	deletedSupplier: SubscriptionEntityDelete
+	updatedCategory: Category
+	updatedCustomer: Customer
+	updatedEmployee: Employee
+	updatedOrderDetail: OrderDetail
+	updatedProduct: Product
+	updatedPurchaseOrder: PurchaseOrder
+	updatedShipper: Shipper
+	updatedSupplier: Supplier
+}
+

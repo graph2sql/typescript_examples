@@ -1,0 +1,12 @@
+type Mutation {
+	mariaDbDataTypes: MariaDbDataTypesMutation!
+}
+
+type Query {
+	mariaDbDataTypes: MariaDbDataTypesQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

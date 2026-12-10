@@ -1,0 +1,44 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = PostgresDataTypes | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type PostgresDataTypesMutation {
+	createPostgresDataTypes(postgresDataTypes: PostgresDataTypesInput!): PostgresDataTypes
+	deletePostgresDataTypesById(id: Int!): Boolean!
+	updatePostgresDataTypes(postgresDataTypes: PostgresDataTypesInput!): PostgresDataTypes
+}
+
+type PostgresDataTypesQuery {
+	readPostgresDataTypesById(id: Int!): PostgresDataTypes
+	readPostgresDataTypesByIdPageAfter(id: Int!, limit: Int!, ): [PostgresDataTypes!]!
+	readPostgresDataTypesByIdPageFrom(id: Int!, limit: Int!, ): [PostgresDataTypes!]!
+	readPostgresDataTypesByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [PostgresDataTypes!]!
+	readPostgresDataTypesCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdPostgresDataTypes: PostgresDataTypes
+	deletedPostgresDataTypes: SubscriptionEntityDelete
+	updatedPostgresDataTypes: PostgresDataTypes
+}
+

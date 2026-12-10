@@ -1,0 +1,32 @@
+directive @api(enabled: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, subscribe: Boolean!) on OBJECT
+directive @autoIncrement on FIELD_DEFINITION
+directive @dao(enabled: Boolean, custom: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, pageSize: Int) on OBJECT
+directive @embedded on OBJECT
+directive @indexKeys(constraint: String!, columns: [String!]!, ascending: [Boolean!], unique: Boolean!, filter: String) repeatable on OBJECT
+directive @length(value: Int!) on FIELD_DEFINITION
+directive @primaryKey on FIELD_DEFINITION
+directive @variable on FIELD_DEFINITION
+
+type Address
+	@embedded {
+	city: String!
+	country: String!
+	street: String!
+	location: Location!
+}
+
+type Location
+	@embedded {
+	latitude: Float!
+	longitude: Float!
+}
+
+type Person
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idxPersonName", columns: ["name"], ascending: [true], unique: false) {
+	id: Int! @autoIncrement @primaryKey
+	name: String! @length(value:25) @variable
+	address: Address!
+}
+

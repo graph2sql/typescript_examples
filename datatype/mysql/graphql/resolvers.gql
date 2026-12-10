@@ -1,0 +1,12 @@
+type Mutation {
+	mySqlDataTypes: MySqlDataTypesMutation!
+}
+
+type Query {
+	mySqlDataTypes: MySqlDataTypesQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

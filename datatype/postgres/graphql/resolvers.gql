@@ -1,0 +1,12 @@
+type Mutation {
+	postgresDataTypes: PostgresDataTypesMutation!
+}
+
+type Query {
+	postgresDataTypes: PostgresDataTypesQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

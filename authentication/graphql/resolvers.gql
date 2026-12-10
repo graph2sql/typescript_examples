@@ -1,0 +1,13 @@
+type Mutation @secureAll {
+    login(email: String!, password: String!): String! @unsecured
+    logout: Boolean!
+    register(user: UserInput!, password: String!): User! @unsecured
+    updatePassword(oldPassword: String!, newPassword: String!): String!
+	user: UserMutation!
+}
+
+type Query @secureAll {
+	user: UserQuery!
+}
+
+

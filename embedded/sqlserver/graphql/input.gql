@@ -1,0 +1,18 @@
+
+input AddressInput {
+	city: String!
+	country: String!
+	street: String!
+	location: LocationInput!
+}
+
+input LocationInput {
+	latitude: Float!
+	longitude: Float!
+}
+
+input PersonInput {
+	id: Int
+	name: String!
+	address: AddressInput!
+}

@@ -1,0 +1,8 @@
+type Mutation {
+	person: PersonMutation!
+}
+
+type Query {
+	person: PersonQuery!
+}
+

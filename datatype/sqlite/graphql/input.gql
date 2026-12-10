@@ -1,0 +1,31 @@
+
+input SqLite3DataTypesInput {
+	id: Int
+	fieldBigint: BigInt!
+	fieldBlob: Blob!
+	fieldBoolean: Boolean!
+	fieldCharacter: String!
+	fieldClob: String!
+	fieldDate: Date!
+	fieldDatetime: DateTime!
+	fieldDecimal: Float!
+	fieldDouble: Float!
+	fieldDoubleprecision: Float!
+	fieldFloat: Float!
+	fieldInt: Int!
+	fieldInt2: Int!
+	fieldInt8: BigInt!
+	fieldInteger: Int!
+	fieldMediumint: Int!
+	fieldNativecharacter: String!
+	fieldNchar: String!
+	fieldNumeric: Float!
+	fieldNvarchar: String!
+	fieldReal: Float!
+	fieldSmallint: Int!
+	fieldText: String!
+	fieldTinyint: Int!
+	fieldUnsignedbigint: BigInt!
+	fieldVarchar: String!
+	fieldVaryingcharacter: String!
+}

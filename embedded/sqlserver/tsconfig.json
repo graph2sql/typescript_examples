@@ -1,0 +1,33 @@
+{
+    "compilerOptions": {
+        "allowSyntheticDefaultImports": true,
+        "declaration": false,
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "esModuleInterop": true,
+        "isolatedModules": false,
+        "lib": [
+            "dom",
+            "esnext"
+        ],
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "noImplicitAny": false,
+        "noLib": false,
+        "outDir": "./build",
+        "removeComments": true,
+        "rootDir": "./src/ts",
+        "target": "esnext",
+        "types": [
+            "jest",
+            "node"
+        ]
+    },
+    "exclude": [
+        "node_modules",
+        "typings"
+    ],
+    "include": [
+        "src/ts/**/*.ts"
+    ]
+}

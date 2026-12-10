@@ -1,0 +1,83 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = Credentials | Message | User | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type CredentialsMutation {
+	createCredentials(credentials: CredentialsInput!): Credentials
+	deleteCredentialsById(id: Int!): Boolean!
+	deleteCredentialsByUser(user: UserRefInput!): Boolean!
+	updateCredentials(credentials: CredentialsInput!): Credentials
+}
+
+type MessageMutation {
+	createMessage(message: MessageInput!): Message
+	deleteMessageById(id: Int!): Boolean!
+	deleteMessageBySender(sender: UserRefInput!): Boolean!
+	updateMessage(message: MessageInput!): Message
+}
+
+type UserMutation {
+	createUser(user: UserInput!): User
+	deleteUserByEmail(email: String!): Boolean!
+}
+
+type CredentialsQuery {
+	readCredentialsById(id: Int!): Credentials
+	readCredentialsByIdPageAfter(id: Int!, limit: Int!, ): [Credentials!]!
+	readCredentialsByIdPageFrom(id: Int!, limit: Int!, ): [Credentials!]!
+	readCredentialsByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Credentials!]!
+	readCredentialsByUser(user: UserRefInput!): Credentials
+	readCredentialsByUserPageAfter(user: UserRefInput!, limit: Int!, ): [Credentials!]!
+	readCredentialsByUserPageFrom(user: UserRefInput!, limit: Int!, ): [Credentials!]!
+	readCredentialsCount: Int!
+}
+
+type MessageQuery {
+	readMessageById(id: Int!): Message
+	readMessageByIdPageAfter(id: Int!, limit: Int!, ): [Message!]!
+	readMessageByIdPageFrom(id: Int!, limit: Int!, ): [Message!]!
+	readMessageByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Message!]!
+	readMessageBySenderPageAfter(sender: UserRefInput!, limit: Int!, ): [Message!]!
+	readMessageBySenderPageFrom(sender: UserRefInput!, limit: Int!, ): [Message!]!
+	readMessageCount: Int!
+}
+
+type UserQuery {
+	readUserByEmail(email: String!): User
+	readUserByEmailPageAfter(email: String!, limit: Int!, ): [User!]!
+	readUserByEmailPageFrom(email: String!, limit: Int!, ): [User!]!
+	readUserByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [User!]!
+	readUserCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdCredentials: Credentials
+	createdMessage: Message
+	createdUser: User
+	deletedCredentials: SubscriptionEntityDelete
+	deletedMessage: SubscriptionEntityDelete
+	deletedUser: SubscriptionEntityDelete
+	updatedCredentials: Credentials
+	updatedMessage: Message
+}
+

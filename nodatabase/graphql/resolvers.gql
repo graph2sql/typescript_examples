@@ -1,0 +1,17 @@
+type Mutation {
+	author: AuthorMutation!
+	category: CategoryMutation!
+	post: PostMutation!
+}
+
+type Query {
+	author: AuthorQuery!
+	category: CategoryQuery!
+	post: PostQuery!
+	getStatistics: Statistics!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

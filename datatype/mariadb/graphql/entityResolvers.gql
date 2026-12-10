@@ -1,0 +1,44 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = MariaDbDataTypes | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type MariaDbDataTypesMutation {
+	createMariaDbDataTypes(mariaDbDataTypes: MariaDbDataTypesInput!): MariaDbDataTypes
+	deleteMariaDbDataTypesById(id: Int!): Boolean!
+	updateMariaDbDataTypes(mariaDbDataTypes: MariaDbDataTypesInput!): MariaDbDataTypes
+}
+
+type MariaDbDataTypesQuery {
+	readMariaDbDataTypesById(id: Int!): MariaDbDataTypes
+	readMariaDbDataTypesByIdPageAfter(id: Int!, limit: Int!, ): [MariaDbDataTypes!]!
+	readMariaDbDataTypesByIdPageFrom(id: Int!, limit: Int!, ): [MariaDbDataTypes!]!
+	readMariaDbDataTypesByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [MariaDbDataTypes!]!
+	readMariaDbDataTypesCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdMariaDbDataTypes: MariaDbDataTypes
+	deletedMariaDbDataTypes: SubscriptionEntityDelete
+	updatedMariaDbDataTypes: MariaDbDataTypes
+}
+

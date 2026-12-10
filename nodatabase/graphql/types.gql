@@ -1,0 +1,50 @@
+scalar DateTime
+
+directive @autoIncrement on FIELD_DEFINITION
+directive @cascade(values: [String!]) on FIELD_DEFINITION
+directive @api(enabled: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, subscribe: Boolean!) on OBJECT
+directive @length(value: Int!) on FIELD_DEFINITION
+directive @primaryKey on FIELD_DEFINITION
+directive @reference on FIELD_DEFINITION
+
+type Author 
+    @api(create: true, read:true, update: true, delete: true, subscribe: true) {
+	address: String!
+	birthDate: DateTime!
+	age: Int!
+	email: String! @length(value:255)
+	id: Int! @autoIncrement @primaryKey
+	joined: Int!
+	name: String! @length(value:255)
+	isAlive: Boolean!
+	post: [Post!]! @cascade
+	scores: [Int!]!
+}
+
+type Category 
+    @api(create: true, read:true, update: true, delete: true, subscribe: true) {
+    id: Int! @autoIncrement @primaryKey
+    name: String! @length(value:255)
+    post: [Post!]!
+}
+
+type Post 
+    @api(create: true, read:true, update: true, delete: true, subscribe: true) {
+	author: Author! @reference
+	category: Category! @reference
+	content: String!
+	id: Int! @autoIncrement @primaryKey
+	postDate: DateTime!
+	postType: String!
+}
+
+type Statistics {
+    authorCount: Int!
+    categoryCount: Int!
+    postCount: Int!
+}
+
+
+
+
+

@@ -1,0 +1,311 @@
+scalar Binary
+scalar Date
+scalar Timestamp
+scalar TSVector
+
+directive @api(enabled: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, subscribe: Boolean!) on OBJECT
+directive @autoIncrement on FIELD_DEFINITION
+directive @cascade(values: [String!]) on FIELD_DEFINITION
+directive @dao(enabled: Boolean, custom: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, pageSize: Int) on OBJECT
+directive @default(expression: String!) on FIELD_DEFINITION
+directive @eager(deep: Boolean) on FIELD_DEFINITION
+directive @enum(name: String!, values: [String!]!) on FIELD_DEFINITION
+directive @fixed on FIELD_DEFINITION
+directive @indexKeys(constraint: String!, columns: [String!]!, ascending: [Boolean!], unique: Boolean!, filter: String) repeatable on OBJECT
+directive @inverse on FIELD_DEFINITION
+directive @length(value: Int!) on FIELD_DEFINITION
+directive @numeric on FIELD_DEFINITION
+directive @onDelete(value: String!) on FIELD_DEFINITION
+directive @onUpdate(value: String!) on FIELD_DEFINITION
+directive @owner on FIELD_DEFINITION
+directive @precision(value: Int!) on FIELD_DEFINITION
+directive @primaryKey on FIELD_DEFINITION
+directive @primaryKeys(constraint: String!, columns: [String!]!, ascending: [Boolean!]) on OBJECT
+directive @scale(value: Int!) on FIELD_DEFINITION
+directive @small on FIELD_DEFINITION
+directive @unique on FIELD_DEFINITION
+directive @variable on FIELD_DEFINITION
+directive @view(sql: String!) on OBJECT
+
+type Actor
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_actor_last_name", columns: ["lastName"], ascending: [true], unique: false) {
+	actorId: Int! @autoIncrement @primaryKey
+	firstName: String! @length(value:45) @variable
+	lastName: String! @length(value:45) @variable
+	lastUpdate: Timestamp! @default(expression:"now()")
+	filmActor: [FilmActor!]!
+}
+
+type ActorInfo
+	@view(sql: """SELECT a.actor_id,     a.first_name,     a.last_name,     array_to_string(array_agg(DISTINCT ((((c.name)::text || chr(58)) || chr(32)) || ( SELECT array_to_string(array_agg(f.title), (chr(44) || chr(32))) AS array_to_string            FROM ((film f              JOIN film_category fc_1 ON ((f.film_id = fc_1.film_id)))              JOIN film_actor fa_1 ON ((f.film_id = fa_1.film_id)))           WHERE ((fc_1.category_id = c.category_id) AND (fa_1.actor_id = a.actor_id))))), (chr(59) || chr(32))) AS film_info    FROM (((actor a      LEFT JOIN film_actor fa ON ((a.actor_id = fa.actor_id)))      LEFT JOIN film_category fc ON ((fa.film_id = fc.film_id)))      LEFT JOIN category c ON ((fc.category_id = c.category_id)))   GROUP BY a.actor_id, a.first_name, a.last_name;""") {
+	actorId: Int
+	firstName: String @length(value:45) @variable
+	lastName: String @length(value:45) @variable
+	filmInfo: String
+}
+
+type Address
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_fk_city_id", columns: ["cityId"], ascending: [true], unique: false) {
+	addressId: Int! @autoIncrement @primaryKey
+	address: String! @length(value:50) @variable
+	address2: String @length(value:50) @variable
+	district: String! @length(value:20) @variable
+	postalCode: String @length(value:10) @variable
+	phone: String! @length(value:20) @variable
+	lastUpdate: Timestamp! @default(expression:"now()")
+	cityId: City! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	customer: [Customer!]!
+	staff: [Staff!]!
+	store: [Store!]!
+}
+
+type Category
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true) {
+	categoryId: Int! @autoIncrement @primaryKey
+	name: String! @length(value:25) @variable
+	lastUpdate: Timestamp! @default(expression:"now()")
+	filmCategory: [FilmCategory!]!
+}
+
+type City
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_fk_country_id", columns: ["countryId"], ascending: [true], unique: false) {
+	cityId: Int! @autoIncrement @primaryKey
+	city: String! @length(value:50) @variable
+	lastUpdate: Timestamp! @default(expression:"now()")
+	address: [Address!]!
+	countryId: Country! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+
+type Country
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true) {
+	countryId: Int! @autoIncrement @primaryKey
+	country: String! @length(value:50) @variable
+	lastUpdate: Timestamp! @default(expression:"now()")
+	city: [City!]!
+}
+
+type Customer
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_fk_address_id", columns: ["addressId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_fk_store_id", columns: ["storeId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_last_name", columns: ["lastName"], ascending: [true], unique: false) {
+	customerId: Int! @autoIncrement @primaryKey
+	firstName: String! @length(value:45) @variable
+	lastName: String! @length(value:45) @variable
+	email: String @length(value:50) @variable
+	activebool: Boolean! @default(expression:"true")
+	createDate: Date! @default(expression:"now()")
+	lastUpdate: Timestamp @default(expression:"now()")
+	active: Int
+	addressId: Address! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	storeId: Store! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	payment: [Payment!]!
+	rental: [Rental!]!
+}
+
+type CustomerList
+	@view(sql: """SELECT cu.customer_id AS id,     (((cu.first_name)::text || ''::text) || (cu.last_name)::text) AS name,     a.address,     a.postal_code AS zip_code,     a.phone,     city.city,     country.country,         CASE             WHEN cu.activebool THEN 'active'::text             ELSE ''::text         END AS notes,     cu.store_id AS sid    FROM (((customer cu      JOIN address a ON ((cu.address_id = a.address_id)))      JOIN city ON ((a.city_id = city.city_id)))      JOIN country ON ((city.country_id = country.country_id)));""") {
+	id: Int
+	name: String
+	address: String @length(value:50) @variable
+	zipCode: String @length(value:10) @variable
+	phone: String @length(value:20) @variable
+	city: String @length(value:50) @variable
+	country: String @length(value:50) @variable
+	notes: String
+	sid: Int
+}
+
+type Film
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "film_fulltext_idx", columns: ["fulltext"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_fk_language_id", columns: ["languageId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_fk_original_language_id", columns: ["originalLanguageId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_title", columns: ["title"], ascending: [true], unique: false) {
+	filmId: Int! @autoIncrement @primaryKey
+	title: String! @length(value:255) @variable
+	description: String
+	releaseYear: Int
+	rentalDuration: Int! @default(expression:"3") @small
+	rentalRate: Float! @default(expression:"4.99") @numeric @precision(value:4) @scale(value:2)
+	length: Int @small
+	replacementCost: Float! @default(expression:"19.99") @numeric @precision(value:5) @scale(value:2)
+	rating: String @default(expression:"'G'") @enum(name: "mpaa_rating", values:["G", "PG", "PG-13", "R", "NC-17"])
+	lastUpdate: Timestamp! @default(expression:"now()")
+	specialFeatures: [String]! @cascade @eager
+	fulltext: TSVector!
+	originalLanguageId: Language @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	languageId: Language! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	filmActor: [FilmActor!]!
+	filmCategory: [FilmCategory!]!
+	inventory: [Inventory!]!
+}
+
+type FilmActor
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_film_actor_actor_id", columns: ["actorId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_fk_film_id", columns: ["filmId"], ascending: [true], unique: false)
+	@primaryKeys(constraint: "film_actor_pkey", columns: ["actorId", "filmId"], ascending: [true,true]) {
+	lastUpdate: Timestamp! @default(expression:"now()")
+	actorId: Actor! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	filmId: Film! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+
+type FilmCategory
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_film_category_category_id", columns: ["categoryId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_film_category_film_id", columns: ["filmId"], ascending: [true], unique: false)
+	@primaryKeys(constraint: "film_category_pkey", columns: ["filmId", "categoryId"], ascending: [true,true]) {
+	lastUpdate: Timestamp! @default(expression:"now()")
+	filmId: Film! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	categoryId: Category! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+
+type FilmList
+	@view(sql: """SELECT film.film_id AS fid,     film.title,     film.description,     category.name AS category,     film.rental_rate AS price,     film.length,     film.rating,     array_to_string(array_agg((((actor.first_name)::text || ' '::text) || (actor.last_name)::text)), (chr(44) || chr(32))) AS actors    FROM ((((category      LEFT JOIN film_category ON ((category.category_id = film_category.category_id)))      LEFT JOIN film ON ((film_category.film_id = film.film_id)))      JOIN film_actor ON ((film.film_id = film_actor.film_id)))      JOIN actor ON ((film_actor.actor_id = actor.actor_id)))   GROUP BY film.film_id, film.title, film.description, category.name, film.rental_rate, film.length, film.rating;""") {
+	fid: Int
+	title: String @length(value:255) @variable
+	description: String
+	category: String @length(value:25) @variable
+	price: Float @numeric @precision(value:4) @scale(value:2)
+	length: Int @small
+	rating: String @enum(name: "mpaa_rating", values:["G", "PG", "PG-13", "R", "NC-17"])
+	actors: String
+}
+
+type Inventory
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_inventory_film_id", columns: ["filmId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_inventory_store_id", columns: ["storeId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_store_id_film_id", columns: ["storeId", "filmId"], ascending: [true,true], unique: false) {
+	inventoryId: Int! @autoIncrement @primaryKey
+	lastUpdate: Timestamp! @default(expression:"now()")
+	storeId: Store! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	filmId: Film! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	rental: [Rental!]!
+}
+
+type Language
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true) {
+	languageId: Int! @autoIncrement @primaryKey
+	name: String! @fixed @length(value:20)
+	lastUpdate: Timestamp! @default(expression:"now()")
+	film: [Film]
+}
+
+type NicerButSlowerFilmList
+	@view(sql: """SELECT film.film_id AS fid,     film.title,     film.description,     category.name AS category,     film.rental_rate AS price,     film.length,     film.rating,     array_to_string(array_agg((((actor.first_name)::text || chr(32)) || (actor.last_name)::text)), (chr(44) || chr(32))) AS actors    FROM ((((category      LEFT JOIN film_category ON ((category.category_id = film_category.category_id)))      LEFT JOIN film ON ((film_category.film_id = film.film_id)))      JOIN film_actor ON ((film.film_id = film_actor.film_id)))      JOIN actor ON ((film_actor.actor_id = actor.actor_id)))   GROUP BY film.film_id, film.title, film.description, category.name, film.rental_rate, film.length, film.rating;""") {
+	fid: Int
+	title: String @length(value:255) @variable
+	description: String
+	category: String @length(value:25) @variable
+	price: Float @numeric @precision(value:4) @scale(value:2)
+	length: Int @small
+	rating: String @enum(name: "mpaa_rating", values:["G", "PG", "PG-13", "R", "NC-17"])
+	actors: String
+}
+
+type Payment
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_fk_customer_id", columns: ["customerId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_fk_staff_id", columns: ["staffId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_payment_rental_id", columns: ["rentalId"], ascending: [true], unique: false) {
+	paymentId: Int! @autoIncrement @primaryKey
+	amount: Float! @numeric @precision(value:5) @scale(value:2)
+	paymentDate: Timestamp!
+	customerId: Customer! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	rentalId: Rental! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	staffId: Staff! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+
+type Rental
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_fk_inventory_id", columns: ["inventoryId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_rental_customer_id", columns: ["customerId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_rental_staff_id", columns: ["staffId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_unq_rental_rental_date_inventory_id_customer_id", columns: ["rentalDate", "inventoryId", "customerId"], ascending: [true,true,true], unique: true) {
+	rentalId: Int! @autoIncrement @primaryKey
+	rentalDate: Timestamp!
+	returnDate: Timestamp
+	lastUpdate: Timestamp! @default(expression:"now()")
+	payment: [Payment!]!
+	customerId: Customer! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	inventoryId: Inventory! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	staffId: Staff! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+
+type SalesByFilmCategory
+	@view(sql: """SELECT c.name AS category,     sum(p.amount) AS total_sales    FROM (((((payment p      JOIN rental r ON ((p.rental_id = r.rental_id)))      JOIN inventory i ON ((r.inventory_id = i.inventory_id)))      JOIN film f ON ((i.film_id = f.film_id)))      JOIN film_category fc ON ((f.film_id = fc.film_id)))      JOIN category c ON ((fc.category_id = c.category_id)))   GROUP BY c.name   ORDER BY (sum(p.amount)) DESC;""") {
+	category: String @length(value:25) @variable
+	totalSales: Float @numeric
+}
+
+type SalesByStore
+	@view(sql: """SELECT (((c.city)::text || chr(58)) || (cy.country)::text) AS store,     (((m.first_name)::text || chr(32)) || (m.last_name)::text) AS manager,     sum(p.amount) AS total_sales    FROM (((((((payment p      JOIN rental r ON ((p.rental_id = r.rental_id)))      JOIN inventory i ON ((r.inventory_id = i.inventory_id)))      JOIN store s ON ((i.store_id = s.store_id)))      JOIN address a ON ((s.address_id = a.address_id)))      JOIN city c ON ((a.city_id = c.city_id)))      JOIN country cy ON ((c.country_id = cy.country_id)))      JOIN staff m ON ((s.manager_staff_id = m.staff_id)))   GROUP BY cy.country, c.city, s.store_id, m.first_name, m.last_name   ORDER BY cy.country, c.city;""") {
+	store: String
+	manager: String
+	totalSales: Float @numeric
+}
+
+type Staff
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_staff_address_id", columns: ["addressId"], ascending: [true], unique: false)
+	@indexKeys(constraint: "idx_staff_store_id", columns: ["storeId"], ascending: [true], unique: false) {
+	staffId: Int! @autoIncrement @primaryKey
+	firstName: String! @length(value:45) @variable
+	lastName: String! @length(value:45) @variable
+	email: String @length(value:50) @variable
+	active: Boolean! @default(expression:"true")
+	username: String! @length(value:16) @variable
+	password: String @length(value:40) @variable
+	lastUpdate: Timestamp! @default(expression:"now()")
+	picture: Binary
+	payment: [Payment!]!
+	rental: [Rental!]!
+	addressId: Address! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	storeId: Store! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+	managerStore: Store @inverse @unique
+}
+
+type StaffList
+	@view(sql: """SELECT s.staff_id AS id,     (((s.first_name)::text || chr(32)) || (s.last_name)::text) AS name,     a.address,     a.postal_code AS zip_code,     a.phone,     city.city,     country.country,     s.store_id AS sid    FROM (((staff s      JOIN address a ON ((s.address_id = a.address_id)))      JOIN city ON ((a.city_id = city.city_id)))      JOIN country ON ((city.country_id = country.country_id)));""") {
+	id: Int
+	name: String
+	address: String @length(value:50) @variable
+	zipCode: String @length(value:10) @variable
+	phone: String @length(value:20) @variable
+	city: String @length(value:50) @variable
+	country: String @length(value:50) @variable
+	sid: Int
+}
+
+type Store
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idx_store_address_id", columns: ["addressId"], ascending: [true], unique: false) {
+	storeId: Int! @autoIncrement @primaryKey
+	lastUpdate: Timestamp! @default(expression:"now()")
+	customer: [Customer!]!
+	inventory: [Inventory!]!
+	staff: [Staff!]!
+	managerStaffId: Staff @cascade @eager(deep: true) @owner @unique
+	addressId: Address! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+

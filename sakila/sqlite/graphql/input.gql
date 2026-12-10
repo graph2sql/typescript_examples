@@ -1,0 +1,444 @@
+
+input ActorFilmActorInput {
+	lastUpdate: DateTime!
+	filmId: FilmRefInput!
+}
+
+input ActorInput {
+	actorId: Int
+	firstName: String!
+	lastName: String!
+	lastUpdate: DateTime!
+	filmActor: [ActorFilmActorInput!]!
+}
+
+input ActorRefInput {
+	actorId: Int!
+}
+
+input AddressCustomerInput {
+	customerId: Int
+	firstName: String!
+	lastName: String!
+	email: String
+	active: String!
+	createDate: String!
+	lastUpdate: DateTime!
+	storeId: StoreRefInput!
+	payment: [CustomerPaymentInput!]!
+	rental: [CustomerRentalInput!]!
+}
+
+input AddressInput {
+	addressId: Int
+	address: String!
+	address2: String
+	district: String!
+	postalCode: String
+	phone: String!
+	lastUpdate: DateTime!
+	cityId: CityRefInput!
+	customer: [AddressCustomerInput!]!
+	staff: [AddressStaffInput!]!
+	store: [AddressStoreInput!]!
+}
+
+input AddressRefInput {
+	addressId: Int!
+}
+
+input AddressStaffInput {
+	staffId: Int
+	firstName: String!
+	lastName: String!
+	picture: Blob
+	email: String
+	active: Int!
+	username: String!
+	password: String
+	lastUpdate: DateTime!
+	payment: [StaffPaymentInput!]!
+	rental: [StaffRentalInput!]!
+	storeId: StoreRefInput!
+}
+
+input AddressStoreInput {
+	storeId: Int
+	lastUpdate: DateTime!
+	customer: [StoreCustomerInput!]!
+	inventory: [StoreInventoryInput!]!
+	staff: [StoreStaffInput!]!
+	managerStaffId: StaffRefInput
+}
+
+input CategoryFilmCategoryInput {
+	lastUpdate: DateTime!
+	filmId: FilmRefInput!
+}
+
+input CategoryInput {
+	categoryId: Int
+	name: String!
+	lastUpdate: DateTime!
+	filmCategory: [CategoryFilmCategoryInput!]!
+}
+
+input CategoryRefInput {
+	categoryId: Int!
+}
+
+input CityAddressInput {
+	addressId: Int
+	address: String!
+	address2: String
+	district: String!
+	postalCode: String
+	phone: String!
+	lastUpdate: DateTime!
+	customer: [AddressCustomerInput!]!
+	staff: [AddressStaffInput!]!
+	store: [AddressStoreInput!]!
+}
+
+input CityInput {
+	cityId: Int
+	city: String!
+	lastUpdate: DateTime!
+	address: [CityAddressInput!]!
+	countryId: CountryRefInput!
+}
+
+input CityRefInput {
+	cityId: Int!
+}
+
+input CountryCityInput {
+	cityId: Int
+	city: String!
+	lastUpdate: DateTime!
+	address: [CityAddressInput!]!
+}
+
+input CountryInput {
+	countryId: Int
+	country: String!
+	lastUpdate: String
+	city: [CountryCityInput!]!
+}
+
+input CountryRefInput {
+	countryId: Int!
+}
+
+input CustomerInput {
+	customerId: Int
+	firstName: String!
+	lastName: String!
+	email: String
+	active: String!
+	createDate: String!
+	lastUpdate: DateTime!
+	addressId: AddressRefInput!
+	storeId: StoreRefInput!
+	payment: [CustomerPaymentInput!]!
+	rental: [CustomerRentalInput!]!
+}
+
+input CustomerListInput {
+	id: Int
+	name: String
+	address: String
+	zipCode: String
+	phone: String
+	city: String
+	country: String
+	notes: String
+	sid: Int
+}
+
+input CustomerPaymentInput {
+	paymentId: Int
+	amount: Float!
+	paymentDate: String!
+	lastUpdate: DateTime!
+	rentalId: RentalRefInput
+	staffId: StaffRefInput!
+}
+
+input CustomerRefInput {
+	customerId: Int!
+}
+
+input CustomerRentalInput {
+	rentalId: Int
+	rentalDate: String!
+	returnDate: String
+	lastUpdate: DateTime!
+	payment: [RentalPaymentInput]!
+	inventoryId: InventoryRefInput!
+	staffId: StaffRefInput!
+}
+
+input FilmActorInput {
+	lastUpdate: DateTime!
+	actorId: ActorRefInput!
+	filmId: FilmRefInput!
+}
+
+input FilmCategoryInput {
+	lastUpdate: DateTime!
+	categoryId: CategoryRefInput!
+	filmId: FilmRefInput!
+}
+
+input FilmFilmActorInput {
+	lastUpdate: DateTime!
+	actorId: ActorRefInput!
+}
+
+input FilmFilmCategoryInput {
+	lastUpdate: DateTime!
+	categoryId: CategoryRefInput!
+}
+
+input FilmInput {
+	filmId: Int
+	title: String!
+	description: Blob
+	releaseYear: String
+	rentalDuration: Int!
+	rentalRate: Float!
+	length: Int
+	replacementCost: Float!
+	rating: String
+	specialFeatures: String
+	lastUpdate: DateTime!
+	languageId: LanguageRefInput!
+	originalLanguageId: LanguageRefInput
+	filmActor: [FilmFilmActorInput!]!
+	filmCategory: [FilmFilmCategoryInput!]!
+	inventory: [FilmInventoryInput!]!
+}
+
+input FilmInventoryInput {
+	inventoryId: Int
+	lastUpdate: DateTime!
+	storeId: StoreRefInput!
+	rental: [InventoryRentalInput!]!
+}
+
+input FilmListInput {
+	fid: Int
+	title: String
+	description: Blob
+	category: String
+	price: Float
+	length: Int
+	rating: String
+	actors: String
+}
+
+input FilmRefInput {
+	filmId: Int!
+}
+
+input FilmTextInput {
+	filmId: Int
+	title: String!
+	description: Blob
+}
+
+input InventoryInput {
+	inventoryId: Int
+	lastUpdate: DateTime!
+	filmId: FilmRefInput!
+	storeId: StoreRefInput!
+	rental: [InventoryRentalInput!]!
+}
+
+input InventoryRefInput {
+	inventoryId: Int!
+}
+
+input InventoryRentalInput {
+	rentalId: Int
+	rentalDate: String!
+	returnDate: String
+	lastUpdate: DateTime!
+	payment: [RentalPaymentInput]!
+	customerId: CustomerRefInput!
+	staffId: StaffRefInput!
+}
+
+input LanguageFilmInput {
+	filmId: Int
+	title: String!
+	description: Blob
+	releaseYear: String
+	rentalDuration: Int!
+	rentalRate: Float!
+	length: Int
+	replacementCost: Float!
+	rating: String
+	specialFeatures: String
+	lastUpdate: DateTime!
+	filmActor: [FilmFilmActorInput!]!
+	filmCategory: [FilmFilmCategoryInput!]!
+	inventory: [FilmInventoryInput!]!
+}
+
+input LanguageInput {
+	languageId: Int
+	name: String!
+	lastUpdate: DateTime!
+	film: [LanguageFilmInput!]!
+}
+
+input LanguageRefInput {
+	languageId: Int!
+}
+
+input PaymentInput {
+	paymentId: Int
+	amount: Float!
+	paymentDate: String!
+	lastUpdate: DateTime!
+	customerId: CustomerRefInput!
+	rentalId: RentalRefInput
+	staffId: StaffRefInput!
+}
+
+input RentalInput {
+	rentalId: Int
+	rentalDate: String!
+	returnDate: String
+	lastUpdate: DateTime!
+	payment: [RentalPaymentInput]!
+	customerId: CustomerRefInput!
+	inventoryId: InventoryRefInput!
+	staffId: StaffRefInput!
+}
+
+input RentalPaymentInput {
+	paymentId: Int
+	amount: Float!
+	paymentDate: String!
+	lastUpdate: DateTime!
+	customerId: CustomerRefInput!
+	staffId: StaffRefInput!
+}
+
+input RentalRefInput {
+	rentalId: Int!
+}
+
+input SalesByFilmCategoryInput {
+	category: String
+	totalSales: String
+}
+
+input SalesByStoreInput {
+	storeId: Int
+	store: String
+	manager: String
+	totalSales: String
+}
+
+input StaffInput {
+	staffId: Int
+	firstName: String!
+	lastName: String!
+	picture: Blob
+	email: String
+	active: Int!
+	username: String!
+	password: String
+	lastUpdate: DateTime!
+	payment: [StaffPaymentInput!]!
+	rental: [StaffRentalInput!]!
+	addressId: AddressRefInput!
+	storeId: StoreRefInput!
+}
+
+input StaffListInput {
+	id: Int
+	name: String
+	address: String
+	zipCode: String
+	phone: String
+	city: String
+	country: String
+	sid: Int
+}
+
+input StaffPaymentInput {
+	paymentId: Int
+	amount: Float!
+	paymentDate: String!
+	lastUpdate: DateTime!
+	customerId: CustomerRefInput!
+	rentalId: RentalRefInput
+}
+
+input StaffRefInput {
+	staffId: Int!
+}
+
+input StaffRentalInput {
+	rentalId: Int
+	rentalDate: String!
+	returnDate: String
+	lastUpdate: DateTime!
+	payment: [RentalPaymentInput]!
+	customerId: CustomerRefInput!
+	inventoryId: InventoryRefInput!
+}
+
+input StoreCustomerInput {
+	customerId: Int
+	firstName: String!
+	lastName: String!
+	email: String
+	active: String!
+	createDate: String!
+	lastUpdate: DateTime!
+	addressId: AddressRefInput!
+	payment: [CustomerPaymentInput!]!
+	rental: [CustomerRentalInput!]!
+}
+
+input StoreInput {
+	storeId: Int
+	lastUpdate: DateTime!
+	customer: [StoreCustomerInput!]!
+	inventory: [StoreInventoryInput!]!
+	staff: [StoreStaffInput!]!
+	addressId: AddressRefInput!
+	managerStaffId: StaffRefInput
+}
+
+input StoreInventoryInput {
+	inventoryId: Int
+	lastUpdate: DateTime!
+	filmId: FilmRefInput!
+	rental: [InventoryRentalInput!]!
+}
+
+input StoreRefInput {
+	storeId: Int!
+}
+
+input StoreStaffInput {
+	staffId: Int
+	firstName: String!
+	lastName: String!
+	picture: Blob
+	email: String
+	active: Int!
+	username: String!
+	password: String
+	lastUpdate: DateTime!
+	payment: [StaffPaymentInput!]!
+	rental: [StaffRentalInput!]!
+	addressId: AddressRefInput!
+}

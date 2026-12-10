@@ -1,0 +1,52 @@
+
+input AuthorInput {
+	address: String!
+	birthDate: DateTime!
+	age: Int!
+	email: String!
+	id: Int
+	joined: Int!
+	name: String!
+	isAlive: Boolean!
+	post: [AuthorPostInput!]!
+	scores: [Int!]!
+}
+
+input AuthorPostInput {
+	category: CategoryRefInput!
+	content: String!
+	id: Int
+	postDate: DateTime!
+	postType: String!
+}
+
+input AuthorRefInput {
+	id: Int!
+}
+
+input CategoryInput {
+	id: Int
+	name: String!
+	post: [CategoryPostInput!]!
+}
+
+input CategoryPostInput {
+	author: AuthorRefInput!
+	content: String!
+	id: Int
+	postDate: DateTime!
+	postType: String!
+}
+
+input CategoryRefInput {
+	id: Int!
+}
+
+input PostInput {
+	author: AuthorRefInput!
+	category: CategoryRefInput!
+	content: String!
+	id: Int
+	postDate: DateTime!
+	postType: String!
+}

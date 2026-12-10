@@ -1,0 +1,26 @@
+type Mutation {
+	category: CategoryMutation!
+	customer: CustomerMutation!
+	employee: EmployeeMutation!
+	orderDetail: OrderDetailMutation!
+	product: ProductMutation!
+	purchaseOrder: PurchaseOrderMutation!
+	shipper: ShipperMutation!
+	supplier: SupplierMutation!
+}
+
+type Query {
+	category: CategoryQuery!
+	customer: CustomerQuery!
+	employee: EmployeeQuery!
+	orderDetail: OrderDetailQuery!
+	product: ProductQuery!
+	purchaseOrder: PurchaseOrderQuery!
+	shipper: ShipperQuery!
+	supplier: SupplierQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

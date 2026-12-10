@@ -1,0 +1,155 @@
+
+input CategoryInput {
+	categoryId: Int
+	categoryName: String!
+	description: String!
+	product: [CategoryProductInput!]!
+}
+
+input CategoryProductInput {
+	productId: Int
+	productName: String!
+	unit: String!
+	price: Float!
+	orderDetail: [ProductOrderDetailInput!]!
+	supplier: SupplierRefInput!
+}
+
+input CategoryRefInput {
+	categoryId: Int!
+}
+
+input CustomerInput {
+	customerId: Int
+	customerName: String!
+	contactName: String!
+	address: String!
+	city: String!
+	postalCode: String!
+	country: String!
+	purchaseOrder: [CustomerPurchaseOrderInput!]!
+}
+
+input CustomerPurchaseOrderInput {
+	orderId: Int
+	orderDate: Date!
+	orderDetail: [PurchaseOrderOrderDetailInput!]!
+	employee: EmployeeRefInput!
+	shipper: ShipperRefInput!
+}
+
+input CustomerRefInput {
+	customerId: Int!
+}
+
+input EmployeeInput {
+	employeeId: Int
+	lastName: String!
+	firstName: String!
+	birthDate: Date!
+	photo: String!
+	notes: String!
+	purchaseOrder: [EmployeePurchaseOrderInput!]!
+}
+
+input EmployeePurchaseOrderInput {
+	orderId: Int
+	orderDate: Date!
+	orderDetail: [PurchaseOrderOrderDetailInput!]!
+	customer: CustomerRefInput!
+	shipper: ShipperRefInput!
+}
+
+input EmployeeRefInput {
+	employeeId: Int!
+}
+
+input OrderDetailInput {
+	orderDetailId: Int
+	quantity: Int!
+	product: ProductRefInput!
+	purchaseOrder: PurchaseOrderRefInput!
+}
+
+input ProductInput {
+	productId: Int
+	productName: String!
+	unit: String!
+	price: Float!
+	orderDetail: [ProductOrderDetailInput!]!
+	supplier: SupplierRefInput!
+	category: CategoryRefInput!
+}
+
+input ProductOrderDetailInput {
+	orderDetailId: Int
+	quantity: Int!
+	purchaseOrder: PurchaseOrderRefInput!
+}
+
+input ProductRefInput {
+	productId: Int!
+}
+
+input PurchaseOrderInput {
+	orderId: Int
+	orderDate: Date!
+	orderDetail: [PurchaseOrderOrderDetailInput!]!
+	employee: EmployeeRefInput!
+	customer: CustomerRefInput!
+	shipper: ShipperRefInput!
+}
+
+input PurchaseOrderOrderDetailInput {
+	orderDetailId: Int
+	quantity: Int!
+	product: ProductRefInput!
+}
+
+input PurchaseOrderRefInput {
+	orderId: Int!
+}
+
+input ShipperInput {
+	shipperId: Int
+	shipperName: String!
+	phone: String!
+	purchaseOrder: [ShipperPurchaseOrderInput!]!
+}
+
+input ShipperPurchaseOrderInput {
+	orderId: Int
+	orderDate: Date!
+	orderDetail: [PurchaseOrderOrderDetailInput!]!
+	employee: EmployeeRefInput!
+	customer: CustomerRefInput!
+}
+
+input ShipperRefInput {
+	shipperId: Int!
+}
+
+input SupplierInput {
+	supplierId: Int
+	supplierName: String!
+	contactName: String!
+	address: String!
+	city: String!
+	postalCode: String!
+	country: String!
+	phone: String!
+	product: [SupplierProductInput!]!
+}
+
+input SupplierProductInput {
+	productId: Int
+	productName: String!
+	unit: String!
+	price: Float!
+	orderDetail: [ProductOrderDetailInput!]!
+	category: CategoryRefInput!
+}
+
+input SupplierRefInput {
+	supplierId: Int!
+}

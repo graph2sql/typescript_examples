@@ -1,0 +1,47 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = Person | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type PersonMutation {
+	createPerson(person: PersonInput!): Person
+	deletePersonById(id: Int!): Boolean!
+	deletePersonByName(name: String!): Boolean!
+	updatePerson(person: PersonInput!): Person
+}
+
+type PersonQuery {
+	readPersonById(id: Int!): Person
+	readPersonByIdPageAfter(id: Int!, limit: Int!, ): [Person!]!
+	readPersonByIdPageFrom(id: Int!, limit: Int!, ): [Person!]!
+	readPersonByNamePageAfter(name: String!, limit: Int!, ): [Person!]!
+	readPersonByNamePageFrom(name: String!, limit: Int!, ): [Person!]!
+	readPersonByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [Person!]!
+	readPersonCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdPerson: Person
+	deletedPerson: SubscriptionEntityDelete
+	updatedPerson: Person
+}
+

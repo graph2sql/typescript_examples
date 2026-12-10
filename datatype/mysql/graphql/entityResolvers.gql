@@ -1,0 +1,44 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = MySqlDataTypes | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type MySqlDataTypesMutation {
+	createMySqlDataTypes(mySqlDataTypes: MySqlDataTypesInput!): MySqlDataTypes
+	deleteMySqlDataTypesById(id: Int!): Boolean!
+	updateMySqlDataTypes(mySqlDataTypes: MySqlDataTypesInput!): MySqlDataTypes
+}
+
+type MySqlDataTypesQuery {
+	readMySqlDataTypesById(id: Int!): MySqlDataTypes
+	readMySqlDataTypesByIdPageAfter(id: Int!, limit: Int!, ): [MySqlDataTypes!]!
+	readMySqlDataTypesByIdPageFrom(id: Int!, limit: Int!, ): [MySqlDataTypes!]!
+	readMySqlDataTypesByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [MySqlDataTypes!]!
+	readMySqlDataTypesCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdMySqlDataTypes: MySqlDataTypes
+	deletedMySqlDataTypes: SubscriptionEntityDelete
+	updatedMySqlDataTypes: MySqlDataTypes
+}
+

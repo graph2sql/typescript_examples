@@ -1,0 +1,44 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = OracleDataTypes | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type OracleDataTypesMutation {
+	createOracleDataTypes(oracleDataTypes: OracleDataTypesInput!): OracleDataTypes
+	deleteOracleDataTypesById(id: Int!): Boolean!
+	updateOracleDataTypes(oracleDataTypes: OracleDataTypesInput!): OracleDataTypes
+}
+
+type OracleDataTypesQuery {
+	readOracleDataTypesById(id: Int!): OracleDataTypes
+	readOracleDataTypesByIdPageAfter(id: Int!, limit: Int!, ): [OracleDataTypes!]!
+	readOracleDataTypesByIdPageFrom(id: Int!, limit: Int!, ): [OracleDataTypes!]!
+	readOracleDataTypesByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [OracleDataTypes!]!
+	readOracleDataTypesCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdOracleDataTypes: OracleDataTypes
+	deletedOracleDataTypes: SubscriptionEntityDelete
+	updatedOracleDataTypes: OracleDataTypes
+}
+

@@ -1,0 +1,29 @@
+
+input CredentialsInput {
+	id: Int
+	password: String!
+	user: UserRefInput!
+}
+
+input MessageInput {
+	id: Int
+	content: String!
+	title: String!
+	sender: UserRefInput!
+}
+
+input UserInput {
+	email: String!
+	name: String!
+	message: [UserMessageInput!]!
+}
+
+input UserMessageInput {
+	id: Int
+	content: String!
+	title: String!
+}
+
+input UserRefInput {
+	email: String!
+}

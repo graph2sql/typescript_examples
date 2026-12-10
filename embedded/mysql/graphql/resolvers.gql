@@ -1,0 +1,12 @@
+type Mutation {
+	person: PersonMutation!
+}
+
+type Query {
+	person: PersonQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

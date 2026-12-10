@@ -1,0 +1,45 @@
+directive @api(enabled: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, subscribe: Boolean!) on OBJECT
+directive @autoIncrement on FIELD_DEFINITION
+directive @cascade(values: [String!]) on FIELD_DEFINITION
+directive @dao(enabled: Boolean, custom: Boolean, create: Boolean!, read: Boolean!, update: Boolean!, delete: Boolean!, pageSize: Int) on OBJECT
+directive @eager(deep: Boolean) on FIELD_DEFINITION
+directive @indexKeys(constraint: String!, columns: [String!]!, ascending: [Boolean!], unique: Boolean!, filter: String) repeatable on OBJECT
+directive @inverse on FIELD_DEFINITION
+directive @onDelete(value: String!) on FIELD_DEFINITION
+directive @onUpdate(value: String!) on FIELD_DEFINITION
+directive @owner on FIELD_DEFINITION
+directive @primaryKey on FIELD_DEFINITION
+directive @secure on FIELD_DEFINITION
+directive @secureAll on OBJECT
+directive @secureAllByRoles(roles: [String!]!) on OBJECT
+directive @secureByRoles(roles: [String!]!) on FIELD_DEFINITION
+directive @unique on FIELD_DEFINITION
+directive @unsecured on FIELD_DEFINITION
+
+type Credentials
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true) {
+	id: Int! @autoIncrement @primaryKey
+	password: String!
+	user: User! @cascade @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE") @owner @unique
+}
+
+type Message
+	@api(create: true, read: true, update: true, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true)
+	@indexKeys(constraint: "idxMessageSender", columns: ["sender"], ascending: [true], unique: false) {
+	id: Int! @autoIncrement @primaryKey
+	content: String!
+	title: String!
+	sender: User! @eager @onDelete(value: "CASCADE") @onUpdate(value: "CASCADE")
+}
+
+type User
+	@api(create: true, read: true, update: false, delete: true, subscribe: true)
+	@dao(create: true, read: true, update: true, delete: true) {
+	email: String! @primaryKey
+	name: String!
+	credentials: Credentials @inverse @unique
+	message: [Message!]!
+}
+

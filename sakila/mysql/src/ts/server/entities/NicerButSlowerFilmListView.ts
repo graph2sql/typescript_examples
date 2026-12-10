@@ -1,0 +1,31 @@
+import 'reflect-metadata';
+import * as wkx from 'wkx';
+import { AfterLoad, AfterInsert, AfterUpdate, Check, Column, Entity, Index, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToOne, OneToMany, PrimaryColumn, PrimaryGeneratedColumn, Relation, ViewEntity, VirtualColumn } from 'typeorm';
+
+@ViewEntity({ name: "nicer_but_slower_film_list", expression: `select sakila.film.film_id AS FID,sakila.film.title AS title,sakila.film.description AS description,sakila.category.name AS category,sakila.film.rental_rate AS price,sakila.film.length AS length,sakila.film.rating AS rating,group_concat(concat(concat(upper(substr(sakila.actor.first_name,1,1)),lower(substr(sakila.actor.first_name,2,length(sakila.actor.first_name))),' ',concat(upper(substr(sakila.actor.last_name,1,1)),lower(substr(sakila.actor.last_name,2,length(sakila.actor.last_name)))))) separator ', ') AS actors from ((((sakila.category left join sakila.film_category on((sakila.category.category_id = sakila.film_category.category_id))) left join sakila.film on((sakila.film_category.film_id = sakila.film.film_id))) join sakila.film_actor on((sakila.film.film_id = sakila.film_actor.film_id))) join sakila.actor on((sakila.film_actor.actor_id = sakila.actor.actor_id))) group by sakila.film.film_id,sakila.film.title,sakila.film.description,sakila.film.rental_rate,sakila.film.length,sakila.film.rating,sakila.category.name` })
+export default class NicerButSlowerFilmListView {
+	@Column({ type: "integer", default: "0", nullable: true })
+	fid?: number;
+
+	@Column({ type: "varchar", length: 255, nullable: true })
+	title?: string;
+
+	@Column({ type: "varchar", length: 255, nullable: true })
+	description?: string;
+
+	@Column({ type: "varchar", length: 25, nullable: false })
+	category!: string;
+
+	@Column({ type: "decimal", default: "9.99", precision: 4, scale: 2, nullable: true })
+	price?: number;
+
+	@Column({ type: "smallint", nullable: true })
+	length?: number;
+
+	@Column({ type: "enum", default: "G", enum: ["G", "PG", "PG-13", "R", "NC-17"], nullable: true })
+	rating?: string;
+
+	@Column({ type: "text", nullable: true })
+	actors?: string;
+}
+

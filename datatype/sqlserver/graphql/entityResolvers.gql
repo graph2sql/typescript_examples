@@ -1,0 +1,44 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = SqlServerDataTypes | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type SqlServerDataTypesMutation {
+	createSqlServerDataTypes(sqlServerDataTypes: SqlServerDataTypesInput!): SqlServerDataTypes
+	deleteSqlServerDataTypesById(id: Int!): Boolean!
+	updateSqlServerDataTypes(sqlServerDataTypes: SqlServerDataTypesInput!): SqlServerDataTypes
+}
+
+type SqlServerDataTypesQuery {
+	readSqlServerDataTypesById(id: Int!): SqlServerDataTypes
+	readSqlServerDataTypesByIdPageAfter(id: Int!, limit: Int!, ): [SqlServerDataTypes!]!
+	readSqlServerDataTypesByIdPageFrom(id: Int!, limit: Int!, ): [SqlServerDataTypes!]!
+	readSqlServerDataTypesByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [SqlServerDataTypes!]!
+	readSqlServerDataTypesCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdSqlServerDataTypes: SqlServerDataTypes
+	deletedSqlServerDataTypes: SubscriptionEntityDelete
+	updatedSqlServerDataTypes: SqlServerDataTypes
+}
+

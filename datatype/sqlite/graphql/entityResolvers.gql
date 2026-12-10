@@ -1,0 +1,44 @@
+enum SubscriptionAction {
+	created
+	deleted
+	updated
+}
+
+union SubscriptionData = SqLite3DataTypes | SubscriptionEntityDelete
+
+type EntitySubscriptionPayload {
+	entity: String!
+	action: SubscriptionAction!
+	data: SubscriptionData!
+}
+
+input SortOrder {
+	columnName: String!
+	ascending: Boolean!
+}
+
+type SqLite3DataTypesMutation {
+	createSqLite3DataTypes(sqLite3DataTypes: SqLite3DataTypesInput!): SqLite3DataTypes
+	deleteSqLite3DataTypesById(id: Int!): Boolean!
+	updateSqLite3DataTypes(sqLite3DataTypes: SqLite3DataTypesInput!): SqLite3DataTypes
+}
+
+type SqLite3DataTypesQuery {
+	readSqLite3DataTypesById(id: Int!): SqLite3DataTypes
+	readSqLite3DataTypesByIdPageAfter(id: Int!, limit: Int!, ): [SqLite3DataTypes!]!
+	readSqLite3DataTypesByIdPageFrom(id: Int!, limit: Int!, ): [SqLite3DataTypes!]!
+	readSqLite3DataTypesByPage(start: Int!, limit: Int!, order: [SortOrder!]!): [SqLite3DataTypes!]!
+	readSqLite3DataTypesCount: Int!
+}
+
+type SubscriptionEntityDelete {
+	entity: String!
+	rowsDeleted: Int!
+}
+
+type EntitySubscription {
+	createdSqLite3DataTypes: SqLite3DataTypes
+	deletedSqLite3DataTypes: SubscriptionEntityDelete
+	updatedSqLite3DataTypes: SqLite3DataTypes
+}
+

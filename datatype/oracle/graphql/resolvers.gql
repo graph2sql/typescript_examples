@@ -1,0 +1,12 @@
+type Mutation {
+	oracleDataTypes: OracleDataTypesMutation!
+}
+
+type Query {
+	oracleDataTypes: OracleDataTypesQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

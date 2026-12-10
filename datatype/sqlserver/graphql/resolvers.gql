@@ -1,0 +1,12 @@
+type Mutation {
+	sqlServerDataTypes: SqlServerDataTypesMutation!
+}
+
+type Query {
+	sqlServerDataTypes: SqlServerDataTypesQuery!
+}
+
+type Subscription {
+	entitySubscription: EntitySubscription!
+}
+

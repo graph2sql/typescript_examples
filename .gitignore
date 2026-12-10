@@ -1,0 +1,12 @@
+
+
+build/
+coverage/
+dist/
+node_modules/
+
+.env
+.DS_Store
+package-lock.json
+pnpm-workspace.yaml
+pnpm-lock.yaml
