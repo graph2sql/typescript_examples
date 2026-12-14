@@ -28,7 +28,7 @@ export default async function createServer(port: number, appContext: IAppContext
 
 	return new Promise((resolve, reject) => {
 		const resolvers = getAuthResolvers(appContext, getResolvers(appContext));
-		const schema: GraphQLSchema = makeExecutableSchema({ typeDefs: Schema, resolvers });
+		const schema: GraphQLSchema = makeExecutableSchema({ typeDefs: Schema, resolvers: resolvers as any });
 		const app: Application = express();
 		const handler = createHandler({
 			schema: schema,
